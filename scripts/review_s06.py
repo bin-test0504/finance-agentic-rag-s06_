@@ -50,6 +50,14 @@ def main() -> int:
         checked[r["id"]] = {"matched": passed, "reason": reason}
     correct = sum(v["matched"] for v in checked.values())
     print(f"계산 도구 {correct}/{len(checked)}문항 통과 · 실행 오류 {sum(bool(r.get('error')) for r in calc['rows'])}건")
+    case_names = {"C06": "중도상환해약금", "C07": "연체이자"}
+    for row in calc["rows"]:
+        case_id = row["id"]
+        if case_id in case_names:
+            expected = golden[case_id]["expected"]["value"]
+            got = row["got"]
+            displayed = f"{got:,}원" if isinstance(got, (int, float)) else str(got)
+            print(f"{case_id} {case_names[case_id]} · 기대 {expected:,}원 · 반환 {displayed}")
     rate = next(r for r in calc["rows"] if r["id"] == "C10")
     print(f"C10 계산값 {rate['got']} · matched={checked['C10']['matched']} · 정답 범위 {golden['C10']['expected']['value']}")
     print("  보관한 고객 답변 발췌:", next(line for line in rate["answer"].splitlines() if "결제성 리볼빙" in line))
