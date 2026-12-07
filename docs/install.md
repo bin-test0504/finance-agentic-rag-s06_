@@ -15,17 +15,17 @@
 macOS (두 레포가 나란히 있는 경우)
 
 ```sh
-cp -R ../finance-agentic-rag-s05/data/raw data/
-cp -R ../finance-agentic-rag-s05/data/chunks data/
-cp ../finance-agentic-rag-s05/data/ingest_report.json data/
+cp -R ../finance-agentic-rag-s05_/data/raw data/
+cp -R ../finance-agentic-rag-s05_/data/chunks data/
+cp ../finance-agentic-rag-s05_/data/ingest_report.json data/
 ```
 
 Windows PowerShell
 
 ```powershell
-Copy-Item -Recurse ..\finance-agentic-rag-s05\data\raw data\
-Copy-Item -Recurse ..\finance-agentic-rag-s05\data\chunks data\
-Copy-Item ..\finance-agentic-rag-s05\data\ingest_report.json data\
+Copy-Item -Recurse ..\finance-agentic-rag-s05_\data\raw data\
+Copy-Item -Recurse ..\finance-agentic-rag-s05_\data\chunks data\
+Copy-Item ..\finance-agentic-rag-s05_\data\ingest_report.json data\
 ```
 
 과거 데이터까지 준비한 환경에서 시작하면 105개 통과·11개 실패입니다. 첫 실습을 마치면 113개 통과·3개 실패, 두 실습을 마치면 116개 통과입니다. 실패 이름이 일치하는지 확인하세요. 실습 명령과 운영체제별 대체 명령은 [실습 안내](session6/lab.md)에 있습니다.
