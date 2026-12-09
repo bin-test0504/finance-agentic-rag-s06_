@@ -1,0 +1,77 @@
+{
+  "mode": "archived_replay",
+  "sources": [
+    "data/examples/s06/judge_calibration.json",
+    "data/examples/s06/calc_e2e.json"
+  ],
+  "agreement": {
+    "n": 17,
+    "exact": 0.353,
+    "within_1": 0.588,
+    "mae": 1.176
+  },
+  "mean_signed_difference": -1.176,
+  "calc_checked": {
+    "C01": {
+      "matched": false,
+      "reason": "계산 안 함"
+    },
+    "C02": {
+      "matched": false,
+      "reason": "계산 안 함"
+    },
+    "C03": {
+      "matched": false,
+      "reason": "계산 안 함"
+    },
+    "C04": {
+      "matched": true,
+      "reason": "기대값"
+    },
+    "C05": {
+      "matched": true,
+      "reason": "기대값"
+    },
+    "C06": {
+      "matched": true,
+      "reason": "기대값"
+    },
+    "C07": {
+      "matched": false,
+      "reason": "값이 다름"
+    },
+    "C08": {
+      "matched": true,
+      "reason": "기대값"
+    },
+    "C09": {
+      "matched": false,
+      "reason": "값이 다름"
+    },
+    "C10": {
+      "matched": true,
+      "reason": "계산 안 함이 정답"
+    },
+    "C11": {
+      "matched": false,
+      "reason": "계산 안 함"
+    },
+    "C12": {
+      "matched": false,
+      "reason": "값이 다름"
+    },
+    "C13": {
+      "matched": false,
+      "reason": "계산 안 함"
+    },
+    "C14": {
+      "matched": false,
+      "reason": "계산 안 함"
+    },
+    "C15": {
+      "matched": true,
+      "reason": "계산 안 함이 정답"
+    }
+  },
+  "calc_matched": 6
+}

@@ -49,7 +49,40 @@ def aggregate(rows: list[dict], ks: tuple[int, ...] = (1, 3, 5, 10)) -> dict:
     왜 분모를 가르나: 오거절률(답할 수 있는데 거절)과 미답변 정확도(거절해야 할 것을 거절)는
     분모가 다르다. 둘을 한 숫자로 합치면 "전부 거절"이 좋은 점수를 받는다.
     """
-    raise NotImplementedError("6회차 실습 1: metrics.aggregate 를 채우세요")
+    def block(rs: list[dict]) -> dict:
+        n = len(rs)
+        out: dict = {}
+        # 1) 검색 점수: 행마다 이미 적힌 recall@k · mrr 을 그대로 평균
+        for k in ks:
+            out[f"recall@{k}"] = round(sum(r.get(f"recall@{k}", 0.0) for r in rs) / n, 4)
+        out["mrr"] = round(sum(r.get("mrr", 0.0) for r in rs) / n, 4)
+        out["n"] = n
+
+        # 2) 답변 지표: answered 가 기록된 행만 센다 (baseline · hybrid 에는 없음)
+        rec = [r for r in rs if r.get("answered") is not None]
+        if rec:
+            out["answer_rate"] = round(sum(1 for r in rec if r["answered"]) / len(rec), 4)
+            can = [r for r in rec if r.get("answerable", True)]          # 답할 수 있는 문항
+            if can:
+                out["false_refusal_rate"] = round(sum(1 for r in can if not r["answered"]) / len(can), 4)
+            cannot = [r for r in rec if not r.get("answerable", True)]   # 답할 값이 없는 문항
+            if cannot:
+                ok = sum(1 for r in cannot if not r["answered"] or r.get("grade") == "insufficient")
+                out["abstain_accuracy"] = round(ok / len(cannot), 4)
+
+        # 3) 걸린 시간: 평균과 p95
+        lat = sorted(r["latency_ms"] for r in rs if r.get("latency_ms") is not None)
+        if lat:
+            out["latency_ms_avg"] = round(sum(lat) / len(lat), 1)
+            out["latency_ms_p95"] = round(lat[max(int(len(lat) * 0.95) - 1, 0)], 1)
+        return out
+
+    if not rows:
+        return {"overall": {"n": 0}, "by_type": {}}
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        groups[r.get("type", "기타")].append(r)
+    return {"overall": block(rows), "by_type": {t: block(rs) for t, rs in groups.items()}}
 
 
 def compare(tables: dict[str, dict], metric: str = "recall@5") -> list[dict]:

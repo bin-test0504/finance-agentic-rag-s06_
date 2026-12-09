@@ -1,0 +1,28 @@
+{
+ "session": 6,
+ "generated_at": "2026-12-09T12:34:25+00:00",
+ "passed": 5,
+ "total": 5,
+ "checks": {
+  "3단계 비교표": {
+   "ok": true,
+   "detail": "열 ['type', 'metric', 'baseline', 'hybrid', 'agentic']"
+  },
+  "오거절률·미답변 정확도 행": {
+   "ok": true,
+   "detail": "둘 다 있음"
+  },
+  "답변 채점 검토": {
+   "ok": true,
+   "detail": "보관 점수 17쌍 · 실습 함수로 일치도 계산"
+  },
+  "계산 도구 검토": {
+   "ok": true,
+   "detail": "보관 반환값 15개 재채점 · C10 포함"
+  },
+  "ROI 문서": {
+   "ok": true,
+   "detail": "2,673자"
+  }
+ }
+}

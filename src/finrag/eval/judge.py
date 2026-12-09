@@ -170,4 +170,19 @@ def agreement(judge_scores: list[int], human_labels: list[int]) -> dict:
     왜 셋인가: 완전 일치만 보면 6점 척도에서 한 점 차이도 불일치가 되어 judge 가 쓸모없어 보이고,
     ±1 만 보면 늘 후하게 주는 judge 를 못 잡는다. MAE 가 그 치우침의 크기다.
     """
-    raise NotImplementedError("6회차 실습 2: judge.agreement 를 채우세요")
+    # 1) 같은 위치끼리 짝짓기. zip 은 짧은 쪽 길이에서 멈춘다
+    pairs = list(zip(judge_scores, human_labels))
+    n = len(pairs)
+    if n == 0:
+        return {"n": 0}
+
+    # 2) 짝마다 점수 차이의 절댓값
+    diffs = [abs(j - h) for j, h in pairs]
+
+    # 3) 세 지표
+    return {
+        "n": n,
+        "exact": round(sum(1 for d in diffs if d == 0) / n, 3),      # 완전 일치 비율
+        "within_1": round(sum(1 for d in diffs if d <= 1) / n, 3),   # 1점 이내 비율
+        "mae": round(sum(diffs) / n, 3),                             # 평균 절대오차
+    }
